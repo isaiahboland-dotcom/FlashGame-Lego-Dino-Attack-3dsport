@@ -1,5 +1,13 @@
 # Lego Dino Attack 3DS
 
+[![Latest release](https://img.shields.io/github/v/release/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport?label=release)](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/total)](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/releases)
+[![Release build](https://img.shields.io/github/actions/workflow/status/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/release.yml?label=release%20build)](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/actions/workflows/release.yml)
+![Platform: Nintendo 3DS](https://img.shields.io/badge/platform-Nintendo%203DS-d12228)
+![Launcher: Linux and Windows (untested)](https://img.shields.io/badge/launcher-Linux%20%7C%20Windows%20(untested)-informational)
+[![Rust version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fisaiahboland-dotcom%2FFlashGame-Lego-Dino-Attack-3dsport%2Fmain%2Flauncher%2FCargo.toml&query=%24.package%5B%27rust-version%27%5D&label=rust&prefix=%E2%89%A5)](launcher/Cargo.toml)
+[![License: MIT](https://img.shields.io/github/license/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport)](LICENSE.md)
+
 An unofficial port for the Nintendo 3DS of the original Flash game
 Lego Dino Attack. This repository supplies the port and build tools. **You must
 supply your own copy of the original game files**; the game, its artwork, and
@@ -12,6 +20,19 @@ written by AI assistants under the project owner's direction. Behavior was
 reconstructed from the game files and refined through player testing; it is
 not an official source release or a complete reproduction of the original.
 
+## Quick start
+
+1. Find your own copy of the original game's `DinoAttackGame` folder (the one
+   with `Launcher.swf` in it). This project can't provide it.
+2. Download the launcher package for Linux or Windows from the
+   [latest release](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/releases/latest).
+3. Install the programs the build needs, listed in the table below (about 15
+   minutes, once).
+4. Run the launcher, pick your game folder and your 3DS's SD card, and press
+   **Build**. Then start Dino Attack from the Homebrew Launcher.
+
+## Status
+
 All nine levels are playable individually in the development builds. The
 campaign, save progression, audio, and recent rendering fixes still need a
 complete playthrough and further hardware testing. Some mechanics and animation
@@ -23,7 +44,7 @@ timings are approximations, and the original ending movies are not implemented.
 
 The launcher is a window that runs the build for you. Download the
 `DinoAttack-Launcher-<version>-linux.tar.gz` or `-windows.zip` package from the
-releases page and unpack it, or build the launcher from source with
+[releases page](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/releases) and unpack it, or build the launcher from source with
 `cargo build --release --manifest-path launcher/Cargo.toml`.
 
 **The release packages don't include everything the build needs.** They
@@ -53,7 +74,9 @@ Then:
    by itself. Settings are saved in `%APPDATA%\dinoattack-3ds-launcher\settings.txt`
    on Windows and `~/.config/dinoattack-3ds-launcher/settings.txt` on Linux.
 4. Pick your `DinoAttackGame` folder (the one that contains `Launcher.swf`),
-   pick your SD card, tick `.3dsx` and/or `.cia`, and press **Build**.
+   pick your SD card, tick `.3dsx` and/or `.cia`, and press **Build**. The
+   first build converts all nine levels and takes a while; later builds are
+   faster.
 
 The launcher copies `3ds/dinodino.3dsx` and `cias/dinodino.cia` to the card and
 leaves your saves in `3ds/dinodino/` alone. The `.cia` option is experimental,
@@ -128,8 +151,9 @@ and the separate development selector.
 ## Playing
 
 Copy the `.3dsx` to your SD card and launch it through the Homebrew Launcher.
-The `.cia` can be installed with a title manager on a suitably configured 3DS.
-Both formats use the same campaign saves.
+The `.cia` can be installed with a title manager such as FBI on a suitably
+configured 3DS and started from the HOME Menu. Both formats use the same
+campaign saves.
 
 The main menu offers **Play**, **Continue**, and **Level Select**. Play starts
 at level 1. Continue starts at the beginning of the current level; completing a
@@ -145,7 +169,9 @@ the current level.
 The game uses the original menu theme, vehicle sounds, and selected combat,
 pickup, and boss effects. Audio timing and balance still need 3DS testing.
 There is no background music during normal gameplay, matching the original
-launcher behavior. Audio playback may require the console's DSP firmware.
+launcher behavior. Sound needs the console's DSP firmware at `3ds/dspfirm.cdc`
+on the SD card (run the DSP1 homebrew once to create it); the launcher tells you
+if it's missing.
 
 ## Project documentation
 
