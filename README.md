@@ -4,7 +4,7 @@
 [![Downloads](https://img.shields.io/github/downloads/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/total)](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/releases)
 [![Release build](https://img.shields.io/github/actions/workflow/status/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/release.yml?label=release%20build)](https://github.com/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport/actions/workflows/release.yml)
 ![Platform: Nintendo 3DS](https://img.shields.io/badge/platform-Nintendo%203DS-d12228)
-![Launcher: Linux and Windows (untested)](https://img.shields.io/badge/launcher-Linux%20%7C%20Windows%20(untested)-informational)
+![Launcher: Linux and Windows](https://img.shields.io/badge/launcher-Linux%20%7C%20Windows-informational)
 [![Rust version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fisaiahboland-dotcom%2FFlashGame-Lego-Dino-Attack-3dsport%2Fmain%2Flauncher%2FCargo.toml&query=%24.package%5B%27rust-version%27%5D&label=rust&prefix=%E2%89%A5)](launcher/Cargo.toml)
 [![License: MIT](https://img.shields.io/github/license/isaiahboland-dotcom/FlashGame-Lego-Dino-Attack-3dsport)](LICENSE.md)
 
@@ -79,9 +79,9 @@ Then:
    faster.
 
 The launcher copies `3ds/dinodino.3dsx` and `cias/dinodino.cia` to the card and
-leaves your saves in `3ds/dinodino/` alone. The `.cia` option is experimental,
-and the Windows build is untested. `dino-launcher --check` prints where each
-program was found, which helps when something is missing.
+leaves your saves in `3ds/dinodino/` alone. The `.cia` option is experimental.
+`dino-launcher --check` prints where each program was found, which helps when
+something is missing.
 
 ### Command line
 
